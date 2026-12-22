@@ -1,5 +1,12 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h1> You are now logged out {{ user }} </h1>
+<main class="auth-page">
+    <section class="auth-card" style="text-align:center">
+        <span class="auth-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+        <h1>Signed out</h1>
+        <p>You are safely logged out of your Digilocker account.</p>
+        <a class="button button-primary" style="margin-top:22px" href="{% url 'login' %}">Log in again</a>
+    </section>
+</main>
 {% endblock %}

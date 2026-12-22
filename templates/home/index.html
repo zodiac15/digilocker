@@ -3,98 +3,67 @@
 {% block title %}Digilocker{% endblock %}
 
 {% block content %}
-
-    <div id="index-banner" style="text-align: center">
-        <img class="responsive-img" src="{% static 'home/banner.png' %}" alt="background img 1">
-    </div>
-    <br>
-    <div class="container">
-        <div class="section">
-            <!--   Icon Section   -->
-            <div class="row">
-                <div class="col s12 m4">
-                    <div class="icon-block" style="text-align: center">
-                        <i style="font-size: 50px" class=" material-icons">lock_outline</i>
-                        <h5 class="center">Encrypted</h5>
-
-                        <p class="">Each file is encrypted using the Advanced Encryption Standard(AES) before being
-                            stored in the blockchain.</p>
-                    </div>
-                </div>
-
-                <div class="col s12 m4">
-                    <div class="icon-block" style="text-align: center">
-                        <i style="font-size: 50px" class="fa fa-shield" aria-hidden="true"></i>
-                        <h5 class="center">Secure</h5>
-
-                        <p class="">A privately maintained Blockchain ensures that youur data is always secure.</p>
-                    </div>
-                </div>
-                <div class="col s12 m4">
-                    <div class="icon-block" style="text-align: center">
-                        <i style="font-size: 50px" class="fa fa-user-secret" aria-hidden="true"></i>
-                        <h5 class="center">Confidential</h5>
-
-                        <p class="">You control your private encryption keys and you own your data. No outside
-                            company or third party can access or control your files, unlike traditional cloud storage
-                            providers.</p>
-                    </div>
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow"><span></span> Secure digital storage</div>
+            <h1>Everything important.<br><em>One protected space.</em></h1>
+            <p>Store your documents with confidence using encrypted, blockchain-backed storage built for simple and secure access.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="{% if user.is_authenticated %}{% url 'home' %}{% else %}{% url 'sign-up' %}{% endif %}">
+                    {% if user.is_authenticated %}Open my locker{% else %}Get started free{% endif %}
+                    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-forward"></use></svg>
+                </a>
+                <a class="text-link" href="#security">Explore security <svg class="icon" aria-hidden="true"><use href="#icon-south"></use></svg></a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Secure document illustration">
+            <div class="vault-orbit orbit-one"></div>
+            <div class="vault-orbit orbit-two"></div>
+            <div class="vault-card">
+                <span class="vault-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+                <div class="vault-status"><span></span> Vault protected</div>
+                <div class="document-list">
+                    <div><svg class="icon document-icon" aria-hidden="true"><use href="#icon-description"></use></svg><p><strong>Passport.pdf</strong><span>Protected</span></p><svg class="icon check" aria-hidden="true"><use href="#icon-check"></use></svg></div>
+                    <div><svg class="icon document-icon" aria-hidden="true"><use href="#icon-image"></use></svg><p><strong>Identity.jpg</strong><span>Protected</span></p><svg class="icon check" aria-hidden="true"><use href="#icon-check"></use></svg></div>
+                    <div><svg class="icon document-icon" aria-hidden="true"><use href="#icon-receipt"></use></svg><p><strong>Certificate.pdf</strong><span>Protected</span></p><svg class="icon check" aria-hidden="true"><use href="#icon-check"></use></svg></div>
                 </div>
             </div>
         </div>
-    </div>
-    <br><br>
+    </section>
 
-    <div class="parallax-container valign-wrapper" style="text-align: center">
-        <div class="section no-pad-bot">
-            <div class="container">
-                <div class="row center">
-                    <h3><i class="fa fa-link" style="color: white" aria-hidden="true"></i></h3>
-                    <h3 style="color: white">The Power of BlockChain</h3>
-                    <p style="font-size: large;color: white">A blockchain is, in the simplest of terms, a time-stamped
-                        series of immutable
-                        records of data that is managed by a cluster of computers not owned by any single entity. Each
-                        of these blocks of data (i.e. block) is secured and bound to each other using cryptographic
-                        principles (i.e. chain)</p>
-                </div>
-            </div>
+    <section class="trust-strip" aria-label="Digilocker benefits">
+        <div><svg class="icon" aria-hidden="true"><use href="#icon-encrypted"></use></svg><span><strong>AES encrypted</strong><small>Before storage</small></span></div>
+        <div><svg class="icon" aria-hidden="true"><use href="#icon-hub"></use></svg><span><strong>Blockchain backed</strong><small>Tamper resistant</small></span></div>
+        <div><svg class="icon" aria-hidden="true"><use href="#icon-cloud-done"></use></svg><span><strong>Anywhere access</strong><small>On every device</small></span></div>
+    </section>
+
+    <section class="feature-section" id="security">
+        <div class="section-heading">
+            <span>WHY DIGILOCKER</span>
+            <h2>Security without compromise</h2>
+            <p>Powerful protection is built into every step, while your experience stays effortless.</p>
         </div>
-        <div class="parallax"><img src="{% static 'home/manledhoodie.jpg' %}" alt="Unsplashed background img 2"></div>
-    </div>
-    <br><br>
-    <div class="container">
-        <div class="section">
-            <div class="row">
-                <div class="col s12 center">
-                    <h3><i style="font-size: 50px" class=" material-icons">cloud_queue</i></h3>
-                    <h3>The Convenience of Cloud </h3>
-                    <p style="font-size: large">Using the cloud for storage gives you access to your files from anywhere
-                        that has an internet connection. In the event of a hard drive failure or other hardware
-                        malfunction, you can access your files on the cloud. It acts as a backup solution for your local
-                        storage on physical drives.</p>
-                </div>
-            </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg></div>
+                <h3>Private by design</h3>
+                <p>You control your private encryption keys. Your files remain yours and are never exposed to third parties.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-verified"></use></svg></div>
+                <h3>Protected by blockchain</h3>
+                <p>Immutable blockchain records add another layer of integrity to every document you store.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cloud"></use></svg></div>
+                <h3>Always within reach</h3>
+                <p>Access your most important files wherever you are, whenever you need them.</p>
+            </article>
         </div>
-    </div>
-    <br><br>
-
-
-    <div class="parallax-container valign-wrapper">
-        <div class="section no-pad-bot">
-            <div class="container">
-                <div class="row center">
-                    <h3><i style="font-size: 50px;color: white" class=" material-icons">lock_outline</i></h3>
-                    <h3 style="color: white">The Security of Encryption</h3>
-                    <p style="font-size: large;color: white">Digilocker uses AES for encryting each block in the
-                        blockchain.The Advanced Encryption Standard (AES) is a symmetric block
-                        cipher chosen by the U.S. government to protect classified information. AES is implemented in
-                        software and hardware throughout the world to encrypt sensitive data. It is essential for
-                        government computer security, cybersecurity and electronic data protection.</p>
-                </div>
-            </div>
-        </div>
-        <div class="parallax"><img src="{% static 'home/blackhack.jpg' %}" alt="Unsplashed background img 3"></div>
-    </div>
-
-
+    </section>
+</main>
 {% endblock %}
