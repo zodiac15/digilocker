@@ -1,100 +1,87 @@
 {% extends 'base.html' %}
 {% block title %}
-    Welcome {{ user|capfirst }}
+    My locker | Digilocker
 {% endblock %}
 
 {% block content %}
-    <div class="row">
-        <div class="col m3 " style="text-align: center">
-            <br><br>
-            <i class="large material-icons" style="color: gray;font-size: 150px">account_circle</i>
-            <h2>{{ user|capfirst }}</h2>
-            <br>
-            <div class="row center">
-                <a href="{% url 'logout' %}?next={% url 'home' %}" id="download-button"
-                   class="btn-large waves-effect waves-light cyan accent-4">Logout</a>
-            </div>
-            <br><br><br><br><br>
+<main class="account-page">
+    <div class="account-header">
+        <div>
+            <h1>My locker</h1>
+            <p>Manage and securely access your documents.</p>
         </div>
-        <div class="col m9">
-            <div class="container">
-                <div class="section">
-                    <br><br>
-                    <div class="row" style="text-align: center">
-                        <div class="container">
-                            <form method="post" enctype="multipart/form-data" class="">
-                                {% csrf_token %}
-
-                                <div class="file-field input-field">
-                                    <div class="btn  cyan accent-4">
-                                        <span>File</span>
-                                        <input type="file" name="upfile">
-                                    </div>
-                                    <div class="file-path-wrapper">
-                                        <input class="file-path validate" name="file-name" type="text"
-                                               placeholder="Upload your file">
-                                    </div>
-                                </div>
-                                <div class="input-field">
-                                    <input id="password" type="password" name="password" class="validate">
-                                    <label for="password">Password</label>
-                                </div>
-                                <div class="row center">
-                                    <button type="submit" name="upload" value="1"
-                                            class="btn waves-effect waves-light cyan accent-4">Upload
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                        {% if uploaded %}
-                            <p>File Upload successful</p>
-                        {% endif %}
-                    </div>
-
-
-                    <h3 style="text-align: center">Your Files</h3>
-                    <br><br>
-                    <div class="row">
-                        {% for file in blocks %}
-                            <div class="col s6 m4">
-                                <div class="card" style="text-align: center;">
-                                    <div class="card-content">
-                                        <i class="{{ file.file_icon }}" style="color:{{ file.file_icon_color }}"
-                                           aria-hidden="true"></i>
-                                        <span class="card-title" style="font-size: 20px">{{ file.name }}</span>
-                                    </div>
-                                    <div class="card-action">
-                                        <button class="btn activator responsive waves-effect waves-light cyan accent-4"
-                                                name="submit">
-                                            Download
-                                        </button>
-                                    </div>
-                                    <div class="card-reveal">
-                                    <span class="card-title grey-text text-darken-4">Password<i
-                                            class="material-icons right">close</i></span>
-                                        <form method="post">
-                                            {% csrf_token %}
-                                            <div class="input-field">
-                                                <input id="dpassword" type="password" name="password" class="validate">
-                                                <label for="dpassword">Password</label>
-                                            </div>
-                                            <input type="hidden"  name="index" value="{{ file.index }}">
-                                            <div class="row center">
-                                                <button type="submit" name="download" value="1"
-                                                        class="btn waves-effect waves-light cyan accent-4">Download
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endfor %}
-
-                    </div>
-                </div>
-                <br><br>
-            </div>
+        <div class="profile-chip">
+            <span class="profile-avatar">{{ user.username|slice:":1" }}</span>
+            <span>{{ user.username|capfirst }}</span>
         </div>
     </div>
-
+    <div class="account-layout">
+        <aside class="account-sidebar">
+            <a class="sidebar-link active" href="{% url 'home' %}"><svg class="icon" aria-hidden="true"><use href="#icon-folder"></use></svg>All files</a>
+            <a class="sidebar-link" href="{% url 'index' %}"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>Security</a>
+            <a class="sidebar-link sidebar-logout" href="{% url 'logout' %}?next={% url 'home' %}"><svg class="icon" aria-hidden="true"><use href="#icon-logout"></use></svg>Log out</a>
+        </aside>
+        <div class="account-main">
+            <section class="upload-panel">
+                <div class="panel-heading">
+                    <div><h2>Upload a document</h2><p>Files are encrypted before they are stored.</p></div>
+                </div>
+                <form class="upload-form" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-field file-picker">
+                        <label for="upfile">Choose file</label>
+                        <input id="upfile" type="file" name="upfile" required>
+                        <span class="fake-input"><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg><span id="selected-file">Select a file</span></span>
+                        <input type="hidden" name="file-name" id="file-name">
+                    </div>
+                    <div class="form-field">
+                        <label for="password">Encryption password</label>
+                        <input id="password" type="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <button class="upload-button" type="submit" name="upload" value="1">Upload</button>
+                </form>
+                {% if uploaded %}<p class="success-note"><strong>Success:</strong> Your file was uploaded securely.</p>{% endif %}
+                {% if uploaded == False %}<p class="field-error">Upload could not be completed. Please try again.</p>{% endif %}
+            </section>
+            <section class="files-panel">
+                <div class="panel-heading">
+                    <div><h2>Your documents</h2><p>{{ blocks|length }} file{% if blocks|length != 1 %}s{% endif %} in your locker</p></div>
+                </div>
+                <div class="file-grid">
+                    {% for file in blocks %}
+                        <article class="file-card">
+                            <div class="file-card-top">
+                                <span class="file-icon"><svg class="icon" aria-hidden="true"><use href="#icon-description"></use></svg></span>
+                            </div>
+                            <p class="file-name" title="{{ file.name }}">{{ file.name }}</p>
+                            <form class="download-form" method="post">
+                                {% csrf_token %}
+                                <input type="password" name="password" placeholder="Password" aria-label="Password" required>
+                                <input type="hidden" name="index" value="{{ file.index }}">
+                                <button type="submit" name="download" value="1">Download</button>
+                            </form>
+                        </article>
+                    {% empty %}
+                        <div class="empty-files">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-folder-open"></use></svg>
+                            Your locker is empty. Upload your first document above.
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<script>
+    const fileInput = document.getElementById('upfile');
+    const selectedFile = document.getElementById('selected-file');
+    const fileName = document.getElementById('file-name');
+    if (fileInput) {
+        fileInput.addEventListener('change', () => {
+            const name = fileInput.files[0]?.name || 'Select a file';
+            selectedFile.textContent = name;
+            fileName.value = name;
+        });
+    }
+</script>
 {% endblock %}

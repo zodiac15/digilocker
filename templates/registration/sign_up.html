@@ -2,72 +2,36 @@
 {% load widget_tweaks %}
 
 {% block title %}
-    Register
+    Create account | Digilocker
 {% endblock %}
 
 {% block content %}
-    <div class="container">
-        <div class="row">
-            <div>
-                <div class="container" style="text-align: center">
-                    <i class="large material-icons" style="color: gray;font-size: 150px">account_circle</i>
-                    <br>
-                    <h2>Register</h2>
-                    <br>
-                    <form method="post">
-                        {% csrf_token %}
-                        {% for hidden_field in form.hidden_fields %}
-                            {{ hidden_field }}
-                        {% endfor %}
-
-                        {% for field in form.visible_fields %}
-
-                            {% if field.errors %}
-                                <div class="input-field col s12">
-                                    {{ field.label_tag }}
-
-                                    {% render_field field class="validate" %}
-                                    {% for error in field.errors %}
-                                        <p style="font-size: smaller;color: red">{{ error }}</p>
-                                    {% endfor %}
-                                </div>
-
-                            {% else %}
-
-                                <div class="input-field col s12">
-                                    {{ field.label_tag }}
-
-                                    {% render_field field class="validate" %}
-                                    {% if field.help_text %}
-                                        <span class="helper-text" data-error="{{ error }}"
-                                              data-success="right">{{ field.help_text }}</span>
-                                    {% endif %}
-                                </div>
-                            {% endif %}
-
-                        {% endfor %}
-
-                        {% if form.non_field_errors %}
-
-                            {% for error in form.non_field_errors %}
-                                <p style="color: red">{{ error }}</p>
-                            {% endfor %}
-
-                        {% endif %}
-                        <div class="row center">
-                            <button type="submit"
-                                    class="btn-large waves-effect waves-light cyan accent-4">Signup
-                            </button>
-                        </div>
-                    </form>
-                    <p><strong>-- OR Login Using --</strong></p>
-                    <a href="{% url 'social:begin' 'github' %}"><i class="fa fa-github fa-3x black-text"
-                                                                   aria-hidden="true"></i></a>
-                    <a href="{% url 'social:begin' 'google-oauth2' %}"><i class="fa fa-google fa-3x black-text"
-                                                                          aria-hidden="true"></i></a>
-                </div>
-            </div>
-            <br><br>
+<main class="auth-page">
+    <section class="auth-card" aria-labelledby="signup-title">
+        <div class="auth-card-header">
+            <span class="auth-icon"><svg class="icon" aria-hidden="true"><use href="#icon-person-add"></use></svg></span>
+            <h1 id="signup-title">Create your account</h1>
+            <p>Your private digital locker starts here.</p>
         </div>
-    </div>
+        <form method="post">
+            {% csrf_token %}
+            {% for hidden_field in form.hidden_fields %}{{ hidden_field }}{% endfor %}
+            {% for field in form.visible_fields %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+                    {% render_field field %}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            <button class="auth-submit" type="submit">Create account</button>
+        </form>
+        <div class="auth-divider">or continue with</div>
+        <div class="social-login">
+            <a href="{% url 'social:begin' 'github' %}">GitHub</a>
+            <a href="{% url 'social:begin' 'google-oauth2' %}">Google</a>
+        </div>
+        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    </section>
+</main>
 {% endblock %}
